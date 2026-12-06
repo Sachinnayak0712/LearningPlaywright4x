@@ -7,9 +7,12 @@ on:
       - master
 
 # Prevents two workflow runs from pushing to the same branch at the exact same time
+
 concurrency:
   group: readme-updater-${{ github.ref }}
   cancel-in-progress: false
+
+
 
 permissions:
   contents: write
