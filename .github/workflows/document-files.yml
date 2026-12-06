@@ -7,12 +7,9 @@ on:
       - master
 
 # Prevents two workflow runs from pushing to the same branch at the exact same time
-
 concurrency:
   group: readme-updater-${{ github.ref }}
   cancel-in-progress: false
-
-
 
 permissions:
   contents: write
@@ -23,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Generate File Explanations in README
         run: |
@@ -30,13 +29,18 @@ jobs:
           import os, re, ast
 
           IGNORE_DIRS = {'.git', '.github', 'node_modules', '__pycache__', '.venv', 'venv'}
-          CODE_EXTS = {'.py', '.js', '.ts', '.java', '.html', '.css', '.sh'}
+          LANG_MAP = {
+              '.py': 'python',
+              '.js': 'javascript',
+              '.ts': 'ts',
+              '.java': 'java',
+              '.html': 'html',
+              '.css': 'css',
+              '.sh': 'bash',
+          }
 
-          def summarize_file(filepath):
+          def summarize_file(filepath, source):
               ext = os.path.splitext(filepath)[1].lower()
-              with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
-                  source = f.read()
-
               lines = [l.strip() for l in source.splitlines() if l.strip()]
               summary = []
 
@@ -55,9 +59,10 @@ jobs:
                   except Exception:
                       pass
               elif ext in {'.js', '.ts', '.java'}:
-                  funcs = re.findall(r'(?:function|def|public|private|const)\s+([a-zA-Z0-9_]+)\s*(?:=\s*\(|\()', source)
-                  if funcs:
-                      summary.append(f"Functions/Methods: `{', '.join(dict.fromkeys(funcs))}`")
+                  funcs = re.findall(r'(?:function|public|private|protected|async)\s+([a-zA-Z0-9_]+)\s*\(|(?:const|let|var)\s+([a-zA-Z0-9_]+)\s*=\s*(?:async\s*)?\(', source)
+                  names = [m[0] or m[1] for m in funcs if (m[0] or m[1]) not in {'if', 'for', 'while', 'switch', 'catch'}]
+                  if names:
+                      summary.append(f"Functions/Methods: `{', '.join(dict.fromkeys(names))}`")
 
               if not summary:
                   comments = [l.lstrip('#/!* ').strip() for l in lines[:5] if l.startswith(('#', '//', '/*'))]
@@ -76,21 +81,42 @@ jobs:
                       continue
                   rel_path = os.path.relpath(os.path.join(root, file), '.')
                   ext = os.path.splitext(file)[1].lower()
-                  if ext in CODE_EXTS:
-                      desc = summarize_file(rel_path)
-                      sections.append(f"### `{rel_path}`\n- **Overview:** {desc}\n")
+                  if ext in LANG_MAP:
+                      with open(rel_path, 'r', encoding='utf-8', errors='ignore') as f:
+                          source = f.read().rstrip()
+
+                      desc = summarize_file(rel_path, source)
+                      lang = LANG_MAP[ext]
+
+                      # Use 4 backticks in case the source file itself contains 3 backticks
+                      sections.append(
+                          f"### `{rel_path}`\n"
+                          f"- **Overview:** {desc}\n\n"
+                          f"<details>\n"
+                          f"<summary>View Source Code</summary>\n\n"
+                          f"````{lang}\n"
+                          f"{source}\n"
+                          f"````\n"
+                          f"</details>\n"
+                      )
 
           output = "<!-- FILES_DOC_START -->\n" + "\n".join(sections) + "<!-- FILES_DOC_END -->"
 
-          with open('README.md', 'r', encoding='utf-8') as f:
-              readme = f.read()
+          if os.path.exists('README.md'):
+              with open('README.md', 'r', encoding='utf-8') as f:
+                  readme = f.read()
+          else:
+              readme = "# Project Documentation\n\n<!-- FILES_DOC_START --><!-- FILES_DOC_END -->\n"
 
-          updated = re.sub(
-              r'<!-- FILES_DOC_START -->.*?<!-- FILES_DOC_END -->',
-              output,
-              readme,
-              flags=re.DOTALL
-          )
+          if '<!-- FILES_DOC_START -->' in readme and '<!-- FILES_DOC_END -->' in readme:
+              updated = re.sub(
+                  r'<!-- FILES_DOC_START -->.*?<!-- FILES_DOC_END -->',
+                  lambda _: output,
+                  readme,
+                  flags=re.DOTALL
+              )
+          else:
+              updated = readme.rstrip() + "\n\n" + output + "\n"
 
           with open('README.md', 'w', encoding='utf-8') as f:
               f.write(updated)
