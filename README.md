@@ -6,8 +6,8 @@
 
 
 <!-- PUSH_DETAILS_START -->
-- **Last Updated:** 2026-12-06 08:02 UTC
-- **Commit:** [`64c0e94`](https://github.com/Sachinnayak0712/LearningPlaywright4x/commit/64c0e94f022638c606635c11b6b0bf736f11b649) — Merge branch 'main' of https://github.com/Sachinnayak0712/LearningPlaywright4x
+- **Last Updated:** 2026-12-06 08:50 UTC
+- **Commit:** [`2a50d5b`](https://github.com/Sachinnayak0712/LearningPlaywright4x/commit/2a50d5b0bd4debe2bb250f6adf6c5e9bf01d3b2f) — readme file structure try
 - **Author:** @Sachinnayak0712
 - **Files Changed:** `None`
 <!-- PUSH_DETAILS_END -->
