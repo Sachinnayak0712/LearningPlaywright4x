@@ -1,16 +1,11 @@
 # LearningPlaywright4x
 
 
-
-Markdown
-
-
-
 \## Latest Push Details
 
 
 
-<!-- PUSH\_DETAILS\_START -->
+<!-- PUSH_DETAILS_START -->
 
-<!-- PUSH\_DETAILS\_END -->
+<!-- PUSH_DETAILS_END -->
 
