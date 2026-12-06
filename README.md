@@ -1,19 +1,12 @@
 # LearningPlaywright4x
 
-
-\## Latest Push Details
-
-
-
-<!-- PUSH_DETAILS_START -->
-- **Last Updated:** 2026-12-06 09:01 UTC
-- **Commit:** [`9c51809`](https://github.com/Sachinnayak0712/LearningPlaywright4x/commit/9c518092598f90d582934515a56ab897c0db5c39) — Describe your sct changes here
-- **Author:** @Sachinnayak0712
-- **Files Changed:** `None`
-<!-- PUSH_DETAILS_END -->
-
 # My Project
 
+<<<<<<< Updated upstream
+=======
+# My Project
+
+>>>>>>> Stashed changes
 Project description goes here...
 
 <!-- TREE_START -->
@@ -21,6 +14,11 @@ Project description goes here...
 
 ## License
 MIT
+<<<<<<< Updated upstream
+=======
+
+
+>>>>>>> Stashed changes
 
 ## Repository Files & Code Breakdown
 
