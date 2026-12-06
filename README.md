@@ -1,40 +1,18 @@
 # LearningPlaywright4x
 
-# My Project
 
-<<<<<<< Updated upstream
-=======
-# My Project
-
->>>>>>> Stashed changes
-Project description goes here...
-
-<!-- TREE_START -->
-## 📁 Project Structure
-
-* 📂 **[tests/](./tests/)**
-  * 📂 **[01_Playwright_Basic/](./tests/01_Playwright_Basic/)**
-    * 📄 [01_example.spec.ts](./tests/01_Playwright_Basic/01_example.spec.ts)
-    * 📄 [02_multiple_context.ts](./tests/01_Playwright_Basic/02_multiple_context.ts)
-    * 📄 [03_normal_test_pw.ts](./tests/01_Playwright_Basic/03_normal_test_pw.ts)
-    * 📄 [04_tta-verify.spec.ts](./tests/01_Playwright_Basic/04_tta-verify.spec.ts)
-  * 📂 **[02_Test+Annotations/](./tests/02_Test+Annotations/)**
-    * 📄 [06_TTA_Annotations.spec.ts](./tests/02_Test+Annotations/06_TTA_Annotations.spec.ts)
-  * 📄 [example.spec.ts](./tests/example.spec.ts)
-* 📄 [.gitignore](./.gitignore)
-* 📄 [package-lock.json](./package-lock.json)
-* 📄 [package.json](./package.json)
-* 📄 [playwright.config.ts](./playwright.config.ts)
-* 📄 [README.md](./README.md)
-<!-- TREE_END -->
-
-## License
-MIT
-<<<<<<< Updated upstream
-=======
+\## Latest Push Details
 
 
->>>>>>> Stashed changes
+
+<!-- PUSH_DETAILS_START -->
+- **Last Updated:** 2026-12-06 08:02 UTC
+- **Commit:** [`64c0e94`](https://github.com/Sachinnayak0712/LearningPlaywright4x/commit/64c0e94f022638c606635c11b6b0bf736f11b649) — Merge branch 'main' of https://github.com/Sachinnayak0712/LearningPlaywright4x
+- **Author:** @Sachinnayak0712
+- **Files Changed:** `None`
+<!-- PUSH_DETAILS_END -->
+
+
 
 ## Repository Files & Code Breakdown
 

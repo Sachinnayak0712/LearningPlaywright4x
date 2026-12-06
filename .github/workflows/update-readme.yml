@@ -29,4 +29,44 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add README.md
+<<<<<<< Updated upstream
+=======
+          git diff --staged --quiet || git commit -m "docs: update README with latest push details [skip ci]"
+          git push
+
+
+
+
+name: Auto-Update README Structure
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate clickable project tree
+        run: python .github/scripts/update_tree.py
+
+      - name: Commit and push updated README
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md
+>>>>>>> Stashed changes
           git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update project structure in README [skip ci]" && git push)
