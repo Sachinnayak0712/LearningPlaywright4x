@@ -12,7 +12,15 @@
 - **Files Changed:** `None`
 <!-- PUSH_DETAILS_END -->
 
+# My Project
 
+Project description goes here...
+
+<!-- TREE_START -->
+<!-- TREE_END -->
+
+## License
+MIT
 
 ## Repository Files & Code Breakdown
 
