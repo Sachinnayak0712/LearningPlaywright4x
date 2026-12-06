@@ -17,4 +17,24 @@
 ## Repository Files & Code Breakdown
 
 <!-- FILES_DOC_START -->
+### `playwright.config.ts`
+- **Overview:** 
+
+### `tests/example.spec.ts`
+- **Overview:** Expect a title "to contain" a substring.
+
+### `tests/01_Playwright_Basic/01_example.spec.ts`
+- **Overview:** Browser, Context -> page
+
+### `tests/01_Playwright_Basic/02_multiple_context.ts`
+- **Overview:** Functions/Methods: `nultiUserTest`
+
+### `tests/01_Playwright_Basic/03_normal_test_pw.ts`
+- **Overview:** Functions/Methods: `run`
+
+### `tests/01_Playwright_Basic/04_tta-verify.spec.ts`
+- **Overview:** 4 lines of code
+
+### `tests/02_Test+Annotations/06_TTA_Annotations.spec.ts`
+- **Overview:** never executes
 <!-- FILES_DOC_END -->
