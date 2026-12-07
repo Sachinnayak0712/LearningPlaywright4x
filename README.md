@@ -15,26 +15,12 @@ npx playwright install
 
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 Launches Chromium once and opens the same login URL twice. Each call to `browser.newContext()` creates an isolated session. If the admin signs in, their login cookie stays in the admin context. A second tab opened with `adminContext.newPage()` shares that session, while the viewer’s tab keeps its own. [See the two-user example.](tests/01_Playwright_Basic/02_multiple_context.ts)
 
 With `@playwright/test`, each worker reuses a **browser**. Each test that requests the **page** fixture gets a fresh **context** and a tab to drive with actions such as `goto()` and `click()`. In library mode, your script manages that lifecycle.
 
 ---
-
-## Latest Push Details
-
-
-=======
-## Latest Push Details
->>>>>>> Stashed changes
-
-<!-- PUSH_DETAILS_START -->
-- **Last Updated:** 2026-12-06 08:02 UTC
-- **Commit:** [`64c0e94`](https://github.com/Sachinnayak0712/LearningPlaywright4x/commit/64c0e94f022638c606635c11b6b0bf736f11b649) — Merge branch 'main' of https://github.com/Sachinnayak0712/LearningPlaywright4x
-- **Author:** @Sachinnayak0712
-- **Files Changed:** `None`
-<!-- PUSH_DETAILS_END -->
-
 
 # My Project
 
