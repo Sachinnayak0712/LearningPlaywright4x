@@ -8,5 +8,6 @@ test('Verify the page loaded', async ({ page }) => {
             timeout: 5500,
             waitUntil: 'load',
             referer: 'https://google.com'
-        })
+        }
+    )
 });

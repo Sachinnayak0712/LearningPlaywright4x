@@ -14,6 +14,7 @@ npx playwright install
 ## How browsers, contexts, and pages fit together
 
 
+<<<<<<< Updated upstream
 Launches Chromium once and opens the same login URL twice. Each call to `browser.newContext()` creates an isolated session. If the admin signs in, their login cookie stays in the admin context. A second tab opened with `adminContext.newPage()` shares that session, while the viewer’s tab keeps its own. [See the two-user example.](tests/01_Playwright_Basic/02_multiple_context.ts)
 
 With `@playwright/test`, each worker reuses a **browser**. Each test that requests the **page** fixture gets a fresh **context** and a tab to drive with actions such as `goto()` and `click()`. In library mode, your script manages that lifecycle.
@@ -23,6 +24,9 @@ With `@playwright/test`, each worker reuses a **browser**. Each test that reques
 ## Latest Push Details
 
 
+=======
+## Latest Push Details
+>>>>>>> Stashed changes
 
 <!-- PUSH_DETAILS_START -->
 - **Last Updated:** 2026-12-06 08:02 UTC
@@ -30,6 +34,17 @@ With `@playwright/test`, each worker reuses a **browser**. Each test that reques
 - **Author:** @Sachinnayak0712
 - **Files Changed:** `None`
 <!-- PUSH_DETAILS_END -->
+
+
+# My Project
+
+Project description goes here...
+
+<!-- TREE_START -->
+<!-- TREE_END -->
+
+## License
+MIT
 
 
 
