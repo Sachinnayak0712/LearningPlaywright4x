@@ -416,7 +416,7 @@ test('mobile context', async ({ browser }) => {
 </details>
 
 ### `tests/05_Locator_Commands/11_TC_Navigation.spec.ts`
-- **Overview:** 10 lines of code
+- **Overview:** 11 lines of code
 
 <details>
 <summary>View Source Code</summary>
@@ -432,7 +432,8 @@ test('Verify the page loaded', async ({ page }) => {
             timeout: 5500,
             waitUntil: 'load',
             referer: 'https://google.com'
-        })
+        }
+    )
 });
 ````
 </details>
