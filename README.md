@@ -27,6 +27,31 @@ With `@playwright/test`, each worker reuses a **browser**. Each test that reques
 Project description goes here...
 
 <!-- TREE_START -->
+## 📁 Project Structure
+
+* 📂 **[tests/](./tests/)**
+  * 📂 **[01_Playwright_Basic/](./tests/01_Playwright_Basic/)**
+    * 📄 [01_example.spec.ts](./tests/01_Playwright_Basic/01_example.spec.ts)
+    * 📄 [02_multiple_context.ts](./tests/01_Playwright_Basic/02_multiple_context.ts)
+    * 📄 [03_normal_test_pw.ts](./tests/01_Playwright_Basic/03_normal_test_pw.ts)
+    * 📄 [04_tta-verify.spec.ts](./tests/01_Playwright_Basic/04_tta-verify.spec.ts)
+  * 📂 **[02_Test+Annotations/](./tests/02_Test+Annotations/)**
+    * 📄 [06_TTA_Annotations.spec.ts](./tests/02_Test+Annotations/06_TTA_Annotations.spec.ts)
+    * 📄 [07_TTA_Describe.spec.ts](./tests/02_Test+Annotations/07_TTA_Describe.spec.ts)
+  * 📂 **[03_Playwright_Codegen/](./tests/03_Playwright_Codegen/)**
+    * 📄 [08_TTA_Cart_Codegen.spec.ts](./tests/03_Playwright_Codegen/08_TTA_Cart_Codegen.spec.ts)
+  * 📂 **[04_Browser_BrowserContent_Page/](./tests/04_Browser_BrowserContent_Page/)**
+    * 📄 [09_BCP_Exe.spec.ts](./tests/04_Browser_BrowserContent_Page/09_BCP_Exe.spec.ts)
+    * 📄 [10_TC_TTA_Cart.spec.ts](./tests/04_Browser_BrowserContent_Page/10_TC_TTA_Cart.spec.ts)
+  * 📂 **[05_Locator_Commands/](./tests/05_Locator_Commands/)**
+    * 📄 [11_TC_Navigation.spec.ts](./tests/05_Locator_Commands/11_TC_Navigation.spec.ts)
+    * 📄 [12_Project_VWO.spec.ts](./tests/05_Locator_Commands/12_Project_VWO.spec.ts)
+  * 📄 [example.spec.ts](./tests/example.spec.ts)
+* 📄 [.gitignore](./.gitignore)
+* 📄 [package-lock.json](./package-lock.json)
+* 📄 [package.json](./package.json)
+* 📄 [playwright.config.ts](./playwright.config.ts)
+* 📄 [README.md](./README.md)
 <!-- TREE_END -->
 
 ## License
