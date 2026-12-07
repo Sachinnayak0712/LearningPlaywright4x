@@ -1,12 +1,12 @@
-import { test, expect} from '@playwright/test';
-test("Verify", async({page})=>{});
+import { test, expect } from '@playwright/test';
+test("Verify", async ({ page }) => { });
 
 test.skip('Checkout with PayPal', async ({ page }) => {
   // never executes
 });
 
 // Use test.only(...) temporarily to focus a test; remove .only before committing.
-test('login as USer', async ({ page }) => {
+test('login as User', async ({ page }) => {
   // This runs with the rest of the suite, including on CI.
 });
 

@@ -1,7 +1,26 @@
-# LearningPlaywright4x
+# Learning Playwright 4x
+
+Hands-on Playwright examples in TypeScript, built step by step while learning the framework. The lesson folders in [tests/](tests/) cover test basics, annotations, code generation, browser contexts, and navigation.
+
+## Setup
+
+```bash
+git clone https://github.com/PramodDutta/LearningPlaywright4x.git
+cd LearningPlaywright4x
+npm install
+npx playwright install
+```
+
+## How browsers, contexts, and pages fit together
 
 
-\## Latest Push Details
+Launches Chromium once and opens the same login URL twice. Each call to `browser.newContext()` creates an isolated session. If the admin signs in, their login cookie stays in the admin context. A second tab opened with `adminContext.newPage()` shares that session, while the viewer’s tab keeps its own. [See the two-user example.](tests/01_Playwright_Basic/02_multiple_context.ts)
+
+With `@playwright/test`, each worker reuses a **browser**. Each test that requests the **page** fixture gets a fresh **context** and a tab to drive with actions such as `goto()` and `click()`. In library mode, your script manages that lifecycle.
+
+---
+
+## Latest Push Details
 
 
 
@@ -134,6 +153,8 @@ test('get started link', async ({ page }) => {
 ````
 </details>
 
+## 01. First test with the Playwright Test runner
+
 ### `tests/01_Playwright_Basic/01_example.spec.ts`
 - **Overview:** Browser, Context -> page
 
@@ -150,6 +171,8 @@ test('has title', async ({ page }) => {
 });
 ````
 </details>
+
+## 02. Multiple browser contexts (two users, one browser)
 
 ### `tests/01_Playwright_Basic/02_multiple_context.ts`
 - **Overview:** Functions/Methods: `nultiUserTest`
@@ -180,6 +203,14 @@ async function nultiUserTest(){
 ````
 </details>
 
+What you learn:
+- One browser can host many contexts, each with its own cookies and storage.
+- Ideal for multi-role scenarios (admin + viewer, buyer + seller, chat between two users) without launching two browsers.
+- `headless: false` opens a visible browser window.
+
+
+## 03. Plain Playwright library (manual lifecycle)
+
 ### `tests/01_Playwright_Basic/03_normal_test_pw.ts`
 - **Overview:** Functions/Methods: `run`
 
@@ -204,6 +235,12 @@ async function run() {
 run();
 ````
 </details>
+
+What you learn:
+- Using Playwright as a library, without the test runner.
+- The types `Browser`, `BrowserContext`, `Page`.
+- Clean up in reverse order: page, then context, then browser.
+
 
 ### `tests/01_Playwright_Basic/04_tta-verify.spec.ts`
 - **Overview:** 4 lines of code
