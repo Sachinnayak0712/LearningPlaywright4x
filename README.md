@@ -153,8 +153,6 @@ test('get started link', async ({ page }) => {
 ````
 </details>
 
-## 01. First test with the Playwright Test runner
-
 ### `tests/01_Playwright_Basic/01_example.spec.ts`
 - **Overview:** Browser, Context -> page
 
@@ -171,8 +169,6 @@ test('has title', async ({ page }) => {
 });
 ````
 </details>
-
-## 02. Multiple browser contexts (two users, one browser)
 
 ### `tests/01_Playwright_Basic/02_multiple_context.ts`
 - **Overview:** Functions/Methods: `nultiUserTest`
@@ -203,14 +199,6 @@ async function nultiUserTest(){
 ````
 </details>
 
-What you learn:
-- One browser can host many contexts, each with its own cookies and storage.
-- Ideal for multi-role scenarios (admin + viewer, buyer + seller, chat between two users) without launching two browsers.
-- `headless: false` opens a visible browser window.
-
-
-## 03. Plain Playwright library (manual lifecycle)
-
 ### `tests/01_Playwright_Basic/03_normal_test_pw.ts`
 - **Overview:** Functions/Methods: `run`
 
@@ -236,12 +224,6 @@ run();
 ````
 </details>
 
-What you learn:
-- Using Playwright as a library, without the test runner.
-- The types `Browser`, `BrowserContext`, `Page`.
-- Clean up in reverse order: page, then context, then browser.
-
-
 ### `tests/01_Playwright_Basic/04_tta-verify.spec.ts`
 - **Overview:** 4 lines of code
 
@@ -264,37 +246,218 @@ test('Verify the TheTestingAcademy works',async ({ page }) => {
 <summary>View Source Code</summary>
 
 ````ts
-import { test, expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
+test("Verify", async ({ page }) => { });
 
-test("Verify", async({page})=>{});
-
-
-test.skip('checkout with PayPal', async ({ page }) => {
+test.skip('Checkout with PayPal', async ({ page }) => {
   // never executes
 });
 
 // Use test.only(...) temporarily to focus a test; remove .only before committing.
-test('login as Pramod', async ({ page }) => {
+test('login as User', async ({ page }) => {
   // This runs with the rest of the suite, including on CI.
 });
 
-test.fail('cart total is wrong, BUG-451', async () => {
+test.fail('Cart Check', async () => {
   expect(90).toBe(100);   // actually returns 90
 });
 
-test.fixme('upload 2GB file', async () => {
+test.fixme('Upload File', async () => {
   // skipped, but flagged as "needs fixing"
 });
 
-test('full regression report', async () => {
+test('Regresstion Full Report', async () => {
   test.slow();
   console.log(test.info().timeout);   // 90000 instead of 30000
 });
 
-test('mobile layout', async ({ page, browserName }) => {
+test('Mobile Layout', async ({ page, browserName }) => {
   test.fixme(browserName === 'webkit', 'Safari renders menu wrong');
 
   await page.goto("https://sdet.live");
+
+});
+````
+</details>
+
+### `tests/02_Test+Annotations/07_TTA_Describe.spec.ts`
+- **Overview:** 15 lines of code
+
+<details>
+<summary>View Source Code</summary>
+
+````ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Login Scenario of TTA Cart Page', () => {
+    test('Enter URL', async ({ page }) => {
+        await page.goto("https://app.thetestingacademy.com/playwright/")
+    });
+
+    test('Enter User and password', async ({ page }) => {
+        await page.goto("https://app.thetestingacademy.com/playwright/")
+    });
+
+    test.fixme('Fix Text', async ({ page }) => {
+        // This will never execute
+    });
+
+    test.skip('Skip test', async ({ page }) => {
+        // This step will never execute
+    });
+});
+````
+</details>
+
+### `tests/03_Playwright_Codegen/08_TTA_Cart_Codegen.spec.ts`
+- **Overview:** 10 lines of code
+
+<details>
+<summary>View Source Code</summary>
+
+````ts
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+    await page.goto('https://app.thetestingacademy.com/playwright/ttacart/');
+    await page.locator('[data-test="username"]').click();
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').click();
+    await page.locator('[data-test="password"]').fill('tta_secret');
+    await page.locator('[data-test="login-button"]').click();
+    await page.locator('[data-test="primary-header"]').getByText('TTACart').click();
+});
+````
+</details>
+
+### `tests/04_Browser_BrowserContent_Page/09_BCP_Exe.spec.ts`
+- **Overview:** Functions/Methods: `run`
+
+<details>
+<summary>View Source Code</summary>
+
+````ts
+import { chromium, Browser, BrowserContext, Page } from "playwright";
+
+async function run() {
+
+    // LEVEL 1: Launch browser — heaviest operation, do it once
+    let browser: Browser = await chromium.launch({ headless: false });
+    console.log("Browser Launched", browser);
+    // LEVEL 2: Create context — fresh session, isolated cookies
+    let contextdetails: BrowserContext = await browser.newContext();
+    console.log("Context created", contextdetails);
+    // LEVEL 3: Open page — a tab inside the context
+    let page: Page = await contextdetails.newPage();
+    console.log("Page opened");
+    // Cleanup - reverse oder
+    await page.close();
+    await contextdetails.close();
+    await browser.close();
+}
+````
+</details>
+
+### `tests/04_Browser_BrowserContent_Page/10_TC_TTA_Cart.spec.ts`
+- **Overview:** 26 lines of code
+
+<details>
+<summary>View Source Code</summary>
+
+````ts
+import { test, expect } from '@playwright/test'
+
+test('TC with the with Full HD', async ({ browser }) => {
+
+    const context = await browser.newContext({
+        viewport: { width: 1920, height: 1080 },
+        locale: 'fr-FR',
+        timezoneId: 'Europe/Paris',
+        geolocation: { latitude: 48.8566, longitude: 2.3522 },
+        permissions: ['geolocation'],
+    });
+    const page = await context.newPage();
+    await page.goto('https://app.vwo.com/#login');
+    await context.close();
+
+
+});
+
+
+test('mobile context', async ({ browser }) => {
+    const iPhone = {
+        viewport: { width: 375, height: 667 },
+        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X)',
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+    };
+    const context = await browser.newContext(iPhone);
+    const page = await context.newPage();
+    await page.goto("https://app.vwo.com/#login");
+    await context.close();
+});
+````
+</details>
+
+### `tests/05_Locator_Commands/11_TC_Navigation.spec.ts`
+- **Overview:** 10 lines of code
+
+<details>
+<summary>View Source Code</summary>
+
+````ts
+import { test, expect } from '@playwright/test';
+
+test('Verify the page loaded', async ({ page }) => {
+
+    await page.goto(
+        "https://app.thetestingacademy.com/playwright/multiple_element_filter",
+        {
+            timeout: 5500,
+            waitUntil: 'load',
+            referer: 'https://google.com'
+        })
+});
+````
+</details>
+
+### `tests/05_Locator_Commands/12_Project_VWO.spec.ts`
+- **Overview:** Task 1- https://app.wingify.com, enter username,password, click submit.
+
+<details>
+<summary>View Source Code</summary>
+
+````ts
+// Task 1- https://app.wingify.com, enter username,password, click submit.
+// Capture the error message and verify.
+
+import { test, expect, Locator } from '@playwright/test';
+
+test('Verify the error message in the wingify', async ({ page }) => {
+
+    await page.goto("https://app.wingify.com/#/login");
+
+    // CSS Selector -> id -> #value
+    let userInput: Locator = page.locator("#login-username");
+    await userInput.fill("abc@gmail.com");
+
+    let passwordInput: Locator = page.locator("#login-password");
+    await passwordInput.fill("123");
+
+    let signInInput: Locator = page.locator("#js-login-btn");
+    await signInInput.click();
+
+    await page.waitForTimeout(3000);
+
+    let error_element = page.locator("#js-notification-box-msg");
+    let error_msg_text = await error_element.innerText();
+    console.log(error_msg_text);
+
+    await page.waitForTimeout(3000);
+
+    // // Assertion - Verify
+    expect(error_element).toContainText("Your email, password, IP address or location did not match");
 
 });
 ````
